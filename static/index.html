@@ -1,0 +1,31 @@
+<!doctype html>
+<button id="rec">Record</button>
+<pre id="out"></pre>
+<script>
+const btn = document.getElementById("rec");
+const out = document.getElementById("out");
+let rec, stream, chunks = [];
+
+btn.onclick = async () => {
+  if (!rec || rec.state === "inactive") {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    rec = new MediaRecorder(stream);
+    chunks = [];
+    rec.ondataavailable = e => chunks.push(e.data);
+    rec.onstop = async () => {
+      const fd = new FormData();
+      fd.append("f", new Blob(chunks, { type: "audio/webm" }), "rec.webm");
+      out.textContent = "Transcribing...";
+      const r = await fetch("/transcribe", { method: "POST", body: fd });
+      const segs = await r.json();
+      out.textContent = segs.map(s => `[${s.start} - ${s.end}] ${s.text}`).join("\n");
+    };
+    rec.start();
+    btn.textContent = "Stop";
+  } else {
+    rec.stop();
+    stream.getTracks().forEach(t => t.stop());
+    btn.textContent = "Record";
+  }
+};
+</script>
