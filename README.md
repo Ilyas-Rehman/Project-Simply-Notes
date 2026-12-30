@@ -8,7 +8,7 @@ Records lectures, transcribes them, and syncs audio to slides.
 
 | Milestone | Status |
 |---|---|
-| Transcribe an audio file with timestamps (faster-whisper) | ⬜ |
+| Transcribe an audio file with timestamps (faster-whisper) | ✅ |
 | Record audio in the browser and upload it | ⬜ |
 | Slide upload, viewer, and keypress timestamp sync | ⬜ |
 | Align transcript to slides without tap-along | ⬜ |
