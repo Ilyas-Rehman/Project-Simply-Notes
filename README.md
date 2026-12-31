@@ -10,7 +10,7 @@ Records lectures, transcribes them, and syncs audio to slides.
 |---|---|
 | Transcribe an audio file with timestamps (faster-whisper) | ✅ |
 | Record audio in the browser and upload it | ✅ |
-| Slide upload, viewer, and keypress timestamp sync | ⬜ |
+| Slide upload, viewer, and keypress timestamp sync | ✅ |
 | Align transcript to slides without tap-along | ⬜ |
 | Per-slide notes and due-date/task extraction (LLM) | ⬜ |
 | Course-scoped chat over lecture transcripts (RAG) | ⬜ |
